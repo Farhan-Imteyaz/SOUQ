@@ -49,6 +49,7 @@ export type ShopNShipItemMinAggregateOutputType = {
   itemPrice: number | null
   itemWeight: string | null
   remarks: string | null
+  purchaseDate: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -66,6 +67,7 @@ export type ShopNShipItemMaxAggregateOutputType = {
   itemPrice: number | null
   itemWeight: string | null
   remarks: string | null
+  purchaseDate: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -83,6 +85,7 @@ export type ShopNShipItemCountAggregateOutputType = {
   itemPrice: number
   itemWeight: number
   remarks: number
+  purchaseDate: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -112,6 +115,7 @@ export type ShopNShipItemMinAggregateInputType = {
   itemPrice?: true
   itemWeight?: true
   remarks?: true
+  purchaseDate?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -129,6 +133,7 @@ export type ShopNShipItemMaxAggregateInputType = {
   itemPrice?: true
   itemWeight?: true
   remarks?: true
+  purchaseDate?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -146,6 +151,7 @@ export type ShopNShipItemCountAggregateInputType = {
   itemPrice?: true
   itemWeight?: true
   remarks?: true
+  purchaseDate?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -250,6 +256,7 @@ export type ShopNShipItemGroupByOutputType = {
   itemPrice: number
   itemWeight: string
   remarks: string
+  purchaseDate: Date
   createdAt: Date
   updatedAt: Date
   _count: ShopNShipItemCountAggregateOutputType | null
@@ -290,9 +297,11 @@ export type ShopNShipItemWhereInput = {
   itemPrice?: Prisma.FloatFilter<"ShopNShipItem"> | number
   itemWeight?: Prisma.StringFilter<"ShopNShipItem"> | string
   remarks?: Prisma.StringFilter<"ShopNShipItem"> | string
+  purchaseDate?: Prisma.DateTimeFilter<"ShopNShipItem"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ShopNShipItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShopNShipItem"> | Date | string
   order?: Prisma.XOR<Prisma.ShopNShipOrderScalarRelationFilter, Prisma.ShopNShipOrderWhereInput>
+  images?: Prisma.ShopNShipItemImageListRelationFilter
 }
 
 export type ShopNShipItemOrderByWithRelationInput = {
@@ -308,9 +317,11 @@ export type ShopNShipItemOrderByWithRelationInput = {
   itemPrice?: Prisma.SortOrder
   itemWeight?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
+  purchaseDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   order?: Prisma.ShopNShipOrderOrderByWithRelationInput
+  images?: Prisma.ShopNShipItemImageOrderByRelationAggregateInput
 }
 
 export type ShopNShipItemWhereUniqueInput = Prisma.AtLeast<{
@@ -329,9 +340,11 @@ export type ShopNShipItemWhereUniqueInput = Prisma.AtLeast<{
   itemPrice?: Prisma.FloatFilter<"ShopNShipItem"> | number
   itemWeight?: Prisma.StringFilter<"ShopNShipItem"> | string
   remarks?: Prisma.StringFilter<"ShopNShipItem"> | string
+  purchaseDate?: Prisma.DateTimeFilter<"ShopNShipItem"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ShopNShipItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShopNShipItem"> | Date | string
   order?: Prisma.XOR<Prisma.ShopNShipOrderScalarRelationFilter, Prisma.ShopNShipOrderWhereInput>
+  images?: Prisma.ShopNShipItemImageListRelationFilter
 }, "id">
 
 export type ShopNShipItemOrderByWithAggregationInput = {
@@ -347,6 +360,7 @@ export type ShopNShipItemOrderByWithAggregationInput = {
   itemPrice?: Prisma.SortOrder
   itemWeight?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
+  purchaseDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ShopNShipItemCountOrderByAggregateInput
@@ -372,6 +386,7 @@ export type ShopNShipItemScalarWhereWithAggregatesInput = {
   itemPrice?: Prisma.FloatWithAggregatesFilter<"ShopNShipItem"> | number
   itemWeight?: Prisma.StringWithAggregatesFilter<"ShopNShipItem"> | string
   remarks?: Prisma.StringWithAggregatesFilter<"ShopNShipItem"> | string
+  purchaseDate?: Prisma.DateTimeWithAggregatesFilter<"ShopNShipItem"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ShopNShipItem"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ShopNShipItem"> | Date | string
 }
@@ -388,9 +403,11 @@ export type ShopNShipItemCreateInput = {
   itemPrice: number
   itemWeight?: string
   remarks?: string
+  purchaseDate?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
   order: Prisma.ShopNShipOrderCreateNestedOneWithoutItemsInput
+  images?: Prisma.ShopNShipItemImageCreateNestedManyWithoutItemInput
 }
 
 export type ShopNShipItemUncheckedCreateInput = {
@@ -406,8 +423,10 @@ export type ShopNShipItemUncheckedCreateInput = {
   itemPrice: number
   itemWeight?: string
   remarks?: string
+  purchaseDate?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  images?: Prisma.ShopNShipItemImageUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ShopNShipItemUpdateInput = {
@@ -422,9 +441,11 @@ export type ShopNShipItemUpdateInput = {
   itemPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   itemWeight?: Prisma.StringFieldUpdateOperationsInput | string
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.ShopNShipOrderUpdateOneRequiredWithoutItemsNestedInput
+  images?: Prisma.ShopNShipItemImageUpdateManyWithoutItemNestedInput
 }
 
 export type ShopNShipItemUncheckedUpdateInput = {
@@ -440,8 +461,10 @@ export type ShopNShipItemUncheckedUpdateInput = {
   itemPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   itemWeight?: Prisma.StringFieldUpdateOperationsInput | string
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.ShopNShipItemImageUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ShopNShipItemCreateManyInput = {
@@ -457,6 +480,7 @@ export type ShopNShipItemCreateManyInput = {
   itemPrice: number
   itemWeight?: string
   remarks?: string
+  purchaseDate?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -473,6 +497,7 @@ export type ShopNShipItemUpdateManyMutationInput = {
   itemPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   itemWeight?: Prisma.StringFieldUpdateOperationsInput | string
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -490,6 +515,7 @@ export type ShopNShipItemUncheckedUpdateManyInput = {
   itemPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   itemWeight?: Prisma.StringFieldUpdateOperationsInput | string
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -517,6 +543,7 @@ export type ShopNShipItemCountOrderByAggregateInput = {
   itemPrice?: Prisma.SortOrder
   itemWeight?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
+  purchaseDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -539,6 +566,7 @@ export type ShopNShipItemMaxOrderByAggregateInput = {
   itemPrice?: Prisma.SortOrder
   itemWeight?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
+  purchaseDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -556,6 +584,7 @@ export type ShopNShipItemMinOrderByAggregateInput = {
   itemPrice?: Prisma.SortOrder
   itemWeight?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
+  purchaseDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -563,6 +592,11 @@ export type ShopNShipItemMinOrderByAggregateInput = {
 export type ShopNShipItemSumOrderByAggregateInput = {
   itemQuantity?: Prisma.SortOrder
   itemPrice?: Prisma.SortOrder
+}
+
+export type ShopNShipItemScalarRelationFilter = {
+  is?: Prisma.ShopNShipItemWhereInput
+  isNot?: Prisma.ShopNShipItemWhereInput
 }
 
 export type ShopNShipItemCreateNestedManyWithoutOrderInput = {
@@ -607,6 +641,20 @@ export type ShopNShipItemUncheckedUpdateManyWithoutOrderNestedInput = {
   deleteMany?: Prisma.ShopNShipItemScalarWhereInput | Prisma.ShopNShipItemScalarWhereInput[]
 }
 
+export type ShopNShipItemCreateNestedOneWithoutImagesInput = {
+  create?: Prisma.XOR<Prisma.ShopNShipItemCreateWithoutImagesInput, Prisma.ShopNShipItemUncheckedCreateWithoutImagesInput>
+  connectOrCreate?: Prisma.ShopNShipItemCreateOrConnectWithoutImagesInput
+  connect?: Prisma.ShopNShipItemWhereUniqueInput
+}
+
+export type ShopNShipItemUpdateOneRequiredWithoutImagesNestedInput = {
+  create?: Prisma.XOR<Prisma.ShopNShipItemCreateWithoutImagesInput, Prisma.ShopNShipItemUncheckedCreateWithoutImagesInput>
+  connectOrCreate?: Prisma.ShopNShipItemCreateOrConnectWithoutImagesInput
+  upsert?: Prisma.ShopNShipItemUpsertWithoutImagesInput
+  connect?: Prisma.ShopNShipItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShopNShipItemUpdateToOneWithWhereWithoutImagesInput, Prisma.ShopNShipItemUpdateWithoutImagesInput>, Prisma.ShopNShipItemUncheckedUpdateWithoutImagesInput>
+}
+
 export type ShopNShipItemCreateWithoutOrderInput = {
   id?: string
   itemType: string
@@ -619,8 +667,10 @@ export type ShopNShipItemCreateWithoutOrderInput = {
   itemPrice: number
   itemWeight?: string
   remarks?: string
+  purchaseDate?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  images?: Prisma.ShopNShipItemImageCreateNestedManyWithoutItemInput
 }
 
 export type ShopNShipItemUncheckedCreateWithoutOrderInput = {
@@ -635,8 +685,10 @@ export type ShopNShipItemUncheckedCreateWithoutOrderInput = {
   itemPrice: number
   itemWeight?: string
   remarks?: string
+  purchaseDate?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  images?: Prisma.ShopNShipItemImageUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ShopNShipItemCreateOrConnectWithoutOrderInput = {
@@ -681,8 +733,97 @@ export type ShopNShipItemScalarWhereInput = {
   itemPrice?: Prisma.FloatFilter<"ShopNShipItem"> | number
   itemWeight?: Prisma.StringFilter<"ShopNShipItem"> | string
   remarks?: Prisma.StringFilter<"ShopNShipItem"> | string
+  purchaseDate?: Prisma.DateTimeFilter<"ShopNShipItem"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ShopNShipItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShopNShipItem"> | Date | string
+}
+
+export type ShopNShipItemCreateWithoutImagesInput = {
+  id?: string
+  itemType: string
+  itemName: string
+  storeName: string
+  storeOrderId: string
+  itemColor?: string
+  itemSize?: string
+  itemQuantity: number
+  itemPrice: number
+  itemWeight?: string
+  remarks?: string
+  purchaseDate?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  order: Prisma.ShopNShipOrderCreateNestedOneWithoutItemsInput
+}
+
+export type ShopNShipItemUncheckedCreateWithoutImagesInput = {
+  id?: string
+  orderUuid: string
+  itemType: string
+  itemName: string
+  storeName: string
+  storeOrderId: string
+  itemColor?: string
+  itemSize?: string
+  itemQuantity: number
+  itemPrice: number
+  itemWeight?: string
+  remarks?: string
+  purchaseDate?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ShopNShipItemCreateOrConnectWithoutImagesInput = {
+  where: Prisma.ShopNShipItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShopNShipItemCreateWithoutImagesInput, Prisma.ShopNShipItemUncheckedCreateWithoutImagesInput>
+}
+
+export type ShopNShipItemUpsertWithoutImagesInput = {
+  update: Prisma.XOR<Prisma.ShopNShipItemUpdateWithoutImagesInput, Prisma.ShopNShipItemUncheckedUpdateWithoutImagesInput>
+  create: Prisma.XOR<Prisma.ShopNShipItemCreateWithoutImagesInput, Prisma.ShopNShipItemUncheckedCreateWithoutImagesInput>
+  where?: Prisma.ShopNShipItemWhereInput
+}
+
+export type ShopNShipItemUpdateToOneWithWhereWithoutImagesInput = {
+  where?: Prisma.ShopNShipItemWhereInput
+  data: Prisma.XOR<Prisma.ShopNShipItemUpdateWithoutImagesInput, Prisma.ShopNShipItemUncheckedUpdateWithoutImagesInput>
+}
+
+export type ShopNShipItemUpdateWithoutImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  itemType?: Prisma.StringFieldUpdateOperationsInput | string
+  itemName?: Prisma.StringFieldUpdateOperationsInput | string
+  storeName?: Prisma.StringFieldUpdateOperationsInput | string
+  storeOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemColor?: Prisma.StringFieldUpdateOperationsInput | string
+  itemSize?: Prisma.StringFieldUpdateOperationsInput | string
+  itemQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  itemPrice?: Prisma.FloatFieldUpdateOperationsInput | number
+  itemWeight?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  order?: Prisma.ShopNShipOrderUpdateOneRequiredWithoutItemsNestedInput
+}
+
+export type ShopNShipItemUncheckedUpdateWithoutImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderUuid?: Prisma.StringFieldUpdateOperationsInput | string
+  itemType?: Prisma.StringFieldUpdateOperationsInput | string
+  itemName?: Prisma.StringFieldUpdateOperationsInput | string
+  storeName?: Prisma.StringFieldUpdateOperationsInput | string
+  storeOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemColor?: Prisma.StringFieldUpdateOperationsInput | string
+  itemSize?: Prisma.StringFieldUpdateOperationsInput | string
+  itemQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  itemPrice?: Prisma.FloatFieldUpdateOperationsInput | number
+  itemWeight?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ShopNShipItemCreateManyOrderInput = {
@@ -697,6 +838,7 @@ export type ShopNShipItemCreateManyOrderInput = {
   itemPrice: number
   itemWeight?: string
   remarks?: string
+  purchaseDate?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -713,8 +855,10 @@ export type ShopNShipItemUpdateWithoutOrderInput = {
   itemPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   itemWeight?: Prisma.StringFieldUpdateOperationsInput | string
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.ShopNShipItemImageUpdateManyWithoutItemNestedInput
 }
 
 export type ShopNShipItemUncheckedUpdateWithoutOrderInput = {
@@ -729,8 +873,10 @@ export type ShopNShipItemUncheckedUpdateWithoutOrderInput = {
   itemPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   itemWeight?: Prisma.StringFieldUpdateOperationsInput | string
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.ShopNShipItemImageUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ShopNShipItemUncheckedUpdateManyWithoutOrderInput = {
@@ -745,10 +891,40 @@ export type ShopNShipItemUncheckedUpdateManyWithoutOrderInput = {
   itemPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   itemWeight?: Prisma.StringFieldUpdateOperationsInput | string
   remarks?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type ShopNShipItemCountOutputType
+ */
+
+export type ShopNShipItemCountOutputType = {
+  images: number
+}
+
+export type ShopNShipItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  images?: boolean | ShopNShipItemCountOutputTypeCountImagesArgs
+}
+
+/**
+ * ShopNShipItemCountOutputType without action
+ */
+export type ShopNShipItemCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShopNShipItemCountOutputType
+   */
+  select?: Prisma.ShopNShipItemCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ShopNShipItemCountOutputType without action
+ */
+export type ShopNShipItemCountOutputTypeCountImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShopNShipItemImageWhereInput
+}
 
 
 export type ShopNShipItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -764,9 +940,12 @@ export type ShopNShipItemSelect<ExtArgs extends runtime.Types.Extensions.Interna
   itemPrice?: boolean
   itemWeight?: boolean
   remarks?: boolean
+  purchaseDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   order?: boolean | Prisma.ShopNShipOrderDefaultArgs<ExtArgs>
+  images?: boolean | Prisma.ShopNShipItem$imagesArgs<ExtArgs>
+  _count?: boolean | Prisma.ShopNShipItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shopNShipItem"]>
 
 export type ShopNShipItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -782,6 +961,7 @@ export type ShopNShipItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   itemPrice?: boolean
   itemWeight?: boolean
   remarks?: boolean
+  purchaseDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   order?: boolean | Prisma.ShopNShipOrderDefaultArgs<ExtArgs>
@@ -800,6 +980,7 @@ export type ShopNShipItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   itemPrice?: boolean
   itemWeight?: boolean
   remarks?: boolean
+  purchaseDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   order?: boolean | Prisma.ShopNShipOrderDefaultArgs<ExtArgs>
@@ -818,13 +999,16 @@ export type ShopNShipItemSelectScalar = {
   itemPrice?: boolean
   itemWeight?: boolean
   remarks?: boolean
+  purchaseDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ShopNShipItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderUuid" | "itemType" | "itemName" | "storeName" | "storeOrderId" | "itemColor" | "itemSize" | "itemQuantity" | "itemPrice" | "itemWeight" | "remarks" | "createdAt" | "updatedAt", ExtArgs["result"]["shopNShipItem"]>
+export type ShopNShipItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderUuid" | "itemType" | "itemName" | "storeName" | "storeOrderId" | "itemColor" | "itemSize" | "itemQuantity" | "itemPrice" | "itemWeight" | "remarks" | "purchaseDate" | "createdAt" | "updatedAt", ExtArgs["result"]["shopNShipItem"]>
 export type ShopNShipItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.ShopNShipOrderDefaultArgs<ExtArgs>
+  images?: boolean | Prisma.ShopNShipItem$imagesArgs<ExtArgs>
+  _count?: boolean | Prisma.ShopNShipItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ShopNShipItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.ShopNShipOrderDefaultArgs<ExtArgs>
@@ -837,6 +1021,7 @@ export type $ShopNShipItemPayload<ExtArgs extends runtime.Types.Extensions.Inter
   name: "ShopNShipItem"
   objects: {
     order: Prisma.$ShopNShipOrderPayload<ExtArgs>
+    images: Prisma.$ShopNShipItemImagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -851,6 +1036,7 @@ export type $ShopNShipItemPayload<ExtArgs extends runtime.Types.Extensions.Inter
     itemPrice: number
     itemWeight: string
     remarks: string
+    purchaseDate: Date
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["shopNShipItem"]>
@@ -1248,6 +1434,7 @@ readonly fields: ShopNShipItemFieldRefs;
 export interface Prisma__ShopNShipItemClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   order<T extends Prisma.ShopNShipOrderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShopNShipOrderDefaultArgs<ExtArgs>>): Prisma.Prisma__ShopNShipOrderClient<runtime.Types.Result.GetResult<Prisma.$ShopNShipOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  images<T extends Prisma.ShopNShipItem$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShopNShipItem$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShopNShipItemImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1289,6 +1476,7 @@ export interface ShopNShipItemFieldRefs {
   readonly itemPrice: Prisma.FieldRef<"ShopNShipItem", 'Float'>
   readonly itemWeight: Prisma.FieldRef<"ShopNShipItem", 'String'>
   readonly remarks: Prisma.FieldRef<"ShopNShipItem", 'String'>
+  readonly purchaseDate: Prisma.FieldRef<"ShopNShipItem", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"ShopNShipItem", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ShopNShipItem", 'DateTime'>
 }
@@ -1684,6 +1872,30 @@ export type ShopNShipItemDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many ShopNShipItems to delete.
    */
   limit?: number
+}
+
+/**
+ * ShopNShipItem.images
+ */
+export type ShopNShipItem$imagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShopNShipItemImage
+   */
+  select?: Prisma.ShopNShipItemImageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShopNShipItemImage
+   */
+  omit?: Prisma.ShopNShipItemImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShopNShipItemImageInclude<ExtArgs> | null
+  where?: Prisma.ShopNShipItemImageWhereInput
+  orderBy?: Prisma.ShopNShipItemImageOrderByWithRelationInput | Prisma.ShopNShipItemImageOrderByWithRelationInput[]
+  cursor?: Prisma.ShopNShipItemImageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShopNShipItemImageScalarFieldEnum | Prisma.ShopNShipItemImageScalarFieldEnum[]
 }
 
 /**

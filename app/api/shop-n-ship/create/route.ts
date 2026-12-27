@@ -220,8 +220,8 @@ export async function POST(request: NextRequest) {
         status: "pending",
         userId,
         trackingNumber: "",
-        order_type,
-        courier_Type,
+        orderType: order_type as "commercial" | "personal",
+        courierType: courier_Type as "normal" | "express",
         addressId: selectedAddressId,
         items: {
           create: processedItems.map((item) => ({

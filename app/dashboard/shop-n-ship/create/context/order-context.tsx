@@ -9,7 +9,7 @@ import {
 } from "react";
 import { toast } from "sonner";
 import { compressImages } from "@/lib/image-compressor";
-import { OrderItem } from "@/types/order-types";
+import { ShopNShipItem as OrderItem } from "@/types/order-types";
 
 interface OrderContextType {
   items: OrderItem[];
