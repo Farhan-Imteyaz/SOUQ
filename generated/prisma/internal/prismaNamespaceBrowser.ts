@@ -57,6 +57,7 @@ export const ModelName = {
   Address: 'Address',
   ShopNShipOrder: 'ShopNShipOrder',
   ShopNShipItem: 'ShopNShipItem',
+  ShopNShipItemImage: 'ShopNShipItemImage',
   AssistedPurchaseOrder: 'AssistedPurchaseOrder',
   AssistedPurchaseItem: 'AssistedPurchaseItem',
   InternationalOrder: 'InternationalOrder',
@@ -166,11 +167,23 @@ export const ShopNShipItemScalarFieldEnum = {
   itemPrice: 'itemPrice',
   itemWeight: 'itemWeight',
   remarks: 'remarks',
+  purchaseDate: 'purchaseDate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ShopNShipItemScalarFieldEnum = (typeof ShopNShipItemScalarFieldEnum)[keyof typeof ShopNShipItemScalarFieldEnum]
+
+
+export const ShopNShipItemImageScalarFieldEnum = {
+  id: 'id',
+  itemId: 'itemId',
+  imagePath: 'imagePath',
+  imageUrl: 'imageUrl',
+  createdAt: 'createdAt'
+} as const
+
+export type ShopNShipItemImageScalarFieldEnum = (typeof ShopNShipItemImageScalarFieldEnum)[keyof typeof ShopNShipItemImageScalarFieldEnum]
 
 
 export const AssistedPurchaseOrderScalarFieldEnum = {

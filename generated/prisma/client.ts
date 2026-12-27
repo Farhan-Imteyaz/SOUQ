@@ -70,6 +70,11 @@ export type ShopNShipOrder = Prisma.ShopNShipOrderModel
  */
 export type ShopNShipItem = Prisma.ShopNShipItemModel
 /**
+ * Model ShopNShipItemImage
+ * 
+ */
+export type ShopNShipItemImage = Prisma.ShopNShipItemImageModel
+/**
  * Model AssistedPurchaseOrder
  * 
  */

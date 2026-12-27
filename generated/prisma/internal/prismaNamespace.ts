@@ -390,6 +390,7 @@ export const ModelName = {
   Address: 'Address',
   ShopNShipOrder: 'ShopNShipOrder',
   ShopNShipItem: 'ShopNShipItem',
+  ShopNShipItemImage: 'ShopNShipItemImage',
   AssistedPurchaseOrder: 'AssistedPurchaseOrder',
   AssistedPurchaseItem: 'AssistedPurchaseItem',
   InternationalOrder: 'InternationalOrder',
@@ -409,7 +410,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "passwordResetRequest" | "passwordResetToken" | "address" | "shopNShipOrder" | "shopNShipItem" | "assistedPurchaseOrder" | "assistedPurchaseItem" | "internationalOrder" | "internationalItem"
+    modelProps: "user" | "passwordResetRequest" | "passwordResetToken" | "address" | "shopNShipOrder" | "shopNShipItem" | "shopNShipItemImage" | "assistedPurchaseOrder" | "assistedPurchaseItem" | "internationalOrder" | "internationalItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -857,6 +858,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ShopNShipItemImage: {
+      payload: Prisma.$ShopNShipItemImagePayload<ExtArgs>
+      fields: Prisma.ShopNShipItemImageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShopNShipItemImageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopNShipItemImagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShopNShipItemImageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopNShipItemImagePayload>
+        }
+        findFirst: {
+          args: Prisma.ShopNShipItemImageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopNShipItemImagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShopNShipItemImageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopNShipItemImagePayload>
+        }
+        findMany: {
+          args: Prisma.ShopNShipItemImageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopNShipItemImagePayload>[]
+        }
+        create: {
+          args: Prisma.ShopNShipItemImageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopNShipItemImagePayload>
+        }
+        createMany: {
+          args: Prisma.ShopNShipItemImageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ShopNShipItemImageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopNShipItemImagePayload>[]
+        }
+        delete: {
+          args: Prisma.ShopNShipItemImageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopNShipItemImagePayload>
+        }
+        update: {
+          args: Prisma.ShopNShipItemImageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopNShipItemImagePayload>
+        }
+        deleteMany: {
+          args: Prisma.ShopNShipItemImageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShopNShipItemImageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ShopNShipItemImageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopNShipItemImagePayload>[]
+        }
+        upsert: {
+          args: Prisma.ShopNShipItemImageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopNShipItemImagePayload>
+        }
+        aggregate: {
+          args: Prisma.ShopNShipItemImageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShopNShipItemImage>
+        }
+        groupBy: {
+          args: Prisma.ShopNShipItemImageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShopNShipItemImageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShopNShipItemImageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShopNShipItemImageCountAggregateOutputType> | number
+        }
+      }
+    }
     AssistedPurchaseOrder: {
       payload: Prisma.$AssistedPurchaseOrderPayload<ExtArgs>
       fields: Prisma.AssistedPurchaseOrderFieldRefs
@@ -1279,11 +1354,23 @@ export const ShopNShipItemScalarFieldEnum = {
   itemPrice: 'itemPrice',
   itemWeight: 'itemWeight',
   remarks: 'remarks',
+  purchaseDate: 'purchaseDate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ShopNShipItemScalarFieldEnum = (typeof ShopNShipItemScalarFieldEnum)[keyof typeof ShopNShipItemScalarFieldEnum]
+
+
+export const ShopNShipItemImageScalarFieldEnum = {
+  id: 'id',
+  itemId: 'itemId',
+  imagePath: 'imagePath',
+  imageUrl: 'imageUrl',
+  createdAt: 'createdAt'
+} as const
+
+export type ShopNShipItemImageScalarFieldEnum = (typeof ShopNShipItemImageScalarFieldEnum)[keyof typeof ShopNShipItemImageScalarFieldEnum]
 
 
 export const AssistedPurchaseOrderScalarFieldEnum = {
@@ -1593,6 +1680,7 @@ export type GlobalOmitConfig = {
   address?: Prisma.AddressOmit
   shopNShipOrder?: Prisma.ShopNShipOrderOmit
   shopNShipItem?: Prisma.ShopNShipItemOmit
+  shopNShipItemImage?: Prisma.ShopNShipItemImageOmit
   assistedPurchaseOrder?: Prisma.AssistedPurchaseOrderOmit
   assistedPurchaseItem?: Prisma.AssistedPurchaseItemOmit
   internationalOrder?: Prisma.InternationalOrderOmit

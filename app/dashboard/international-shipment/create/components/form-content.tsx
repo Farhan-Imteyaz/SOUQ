@@ -72,11 +72,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 First Name <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.fistName`)}
+                {...register(`items.${index}.firstName` as any)}
                 placeholder="Enter first name"
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.firstName &&
+                  (errors.items?.[index] as any)?.firstName &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -86,11 +86,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 Last Name <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.lastName`)}
+                {...register(`items.${index}.lastName` as any)}
                 placeholder="Enter last name"
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.lastName &&
+                  (errors.items?.[index] as any)?.lastName &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -100,11 +100,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 Email <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.email`)}
+                {...register(`items.${index}.email` as any)}
                 placeholder="Enter email"
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.email &&
+                  (errors.items?.[index] as any)?.email &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -115,11 +115,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.phone`)}
+                {...register(`items.${index}.phone` as any)}
                 placeholder="Enter phone"
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.phone &&
+                  (errors.items?.[index] as any)?.phone &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -135,11 +135,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 First Name <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.pFirstName`)}
+                {...register(`items.${index}.pFirstName` as any)}
                 placeholder="Enter first name"
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.pFirstName &&
+                  (errors.items?.[index] as any)?.pFirstName &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -149,11 +149,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 Last Name <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.pLastName`)}
+                {...register(`items.${index}.pLastName` as any)}
                 placeholder="Enter last name"
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.pLastName &&
+                  (errors.items?.[index] as any)?.pLastName &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -163,11 +163,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 Email <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.pEmail`)}
+                {...register(`items.${index}.pEmail` as any)}
                 placeholder="Enter email"
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.pEmail &&
+                  (errors.items?.[index] as any)?.pEmail &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -178,11 +178,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.pPhone`)}
+                {...register(`items.${index}.pPhone` as any)}
                 placeholder="Enter phone"
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.pPhone &&
+                  (errors.items?.[index] as any)?.pPhone &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -193,7 +193,7 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.country`)}
+                {...register(`items.${index}.country` as any)}
                 placeholder="Select Country"
                 className={cn(
                   `bg-white`,
@@ -208,11 +208,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.city`)}
+                {...register(`items.${index}.city` as any)}
                 placeholder="Enter City"
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.city &&
+                  (errors.items?.[index] as any)?.city &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -223,11 +223,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.state`)}
+                {...register(`items.${index}.state` as any)}
                 placeholder="Enter State"
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.state &&
+                  (errors.items?.[index] as any)?.state &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -237,11 +237,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 Street Address 1<span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.streetAddress`)}
+                {...register(`items.${index}.streetAddress` as any)}
                 placeholder="Enter State"
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.streetAddress &&
+                  (errors.items?.[index] as any)?.streetAddress &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -249,11 +249,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
             <div>
               <Label className="text-slate-600">Street Address 2</Label>
               <Input
-                {...register(`items.${index}.streetAddress2`)}
+                {...register(`items.${index}.streetAddress2` as any)}
                 placeholder="Enter State"
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.streetAddress2 &&
+                  (errors.items?.[index] as any)?.streetAddress2 &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -263,11 +263,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 Pin code <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.pin`)}
+                {...register(`items.${index}.pin` as any)}
                 placeholder="Enter State"
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.pin &&
+                  (errors.items?.[index] as any)?.pin &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -277,11 +277,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 Upload Document 1 <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.doc1`)}
+                {...register(`items.${index}.doc1` as any)}
                 placeholder=""
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.doc1 &&
+                  (errors.items?.[index] as any)?.doc1 &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />
@@ -291,11 +291,11 @@ const FormContent = ({ index, formMethods }: FormContentProps) => {
                 Upload Document 2 <span className="text-red-500">*</span>
               </Label>
               <Input
-                {...register(`items.${index}.doc2`)}
+                {...register(`items.${index}.doc2` as any)}
                 placeholder=""
                 className={cn(
                   `bg-white`,
-                  errors.items?.[index]?.doc2 &&
+                  (errors.items?.[index] as any)?.doc2 &&
                     "border-red-500 bg-red-100  placeholder:text-red-500 ",
                 )}
               />

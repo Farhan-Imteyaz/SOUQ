@@ -23,8 +23,8 @@ export async function GET(request: NextRequest) {
           status: true,
           totalAmount: true,
           totalItems: true,
-          order_type: true,
-          courier_Type: true,
+          orderType: true,
+          courierType: true,
           createdAt: true,
           items: {
             select: {

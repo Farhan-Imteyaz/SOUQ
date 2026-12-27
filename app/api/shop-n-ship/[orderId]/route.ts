@@ -271,8 +271,8 @@ export async function GET(
           createdAt: true,
           updatedAt: true,
           addressId: true,
-          order_type: true,
-          courier_Type: true,
+          orderType: true,
+          courierType: true,
           items: {
             select: {
               id: true,
